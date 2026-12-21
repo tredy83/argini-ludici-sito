@@ -432,19 +432,22 @@ html.js:not(.go) .hero *,html.js:not(.go) .hero{animation-play-state:paused!impo
 .links a{white-space:nowrap}
 /* ---- bacheca progetti (polaroid) ---- */
 .bacheca-sec{padding-top:120px;padding-bottom:90px}
-.bacheca{max-width:980px;margin:34px auto 0;padding:56px 28px 64px;border:6px solid #6b4a2a;border-radius:18px;box-shadow:inset 0 0 40px #0004,6px 6px 0 var(--ink);display:flex;flex-wrap:wrap;gap:46px 52px;justify-content:center;align-items:flex-start;min-height:480px;
+.bacheca{max-width:900px;margin:34px auto 0;padding:64px 36px 70px;border:6px solid #6b4a2a;border-radius:18px;box-shadow:inset 0 0 40px #0004,6px 6px 0 var(--ink);display:flex;flex-wrap:wrap;gap:54px 46px;justify-content:center;align-items:flex-start;min-height:420px;
  background:radial-gradient(circle at 20% 30%,#c9955c 0 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle at 70% 60%,#a8743d 0 2px,transparent 3px) 0 0/31px 31px,radial-gradient(circle at 40% 80%,#d7a76b 0 1.5px,transparent 2.5px) 0 0/17px 17px,#b98551}
-.pol-card{position:relative;display:flex;flex-direction:column;width:min(310px,100%);background:#fffdf6;padding:16px 16px 14px;text-decoration:none;color:var(--ink);box-shadow:4px 8px 18px #0006;transform:rotate(var(--rot,0deg));transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
-.pol-card:hover,.pol-card:focus-visible{transform:rotate(0deg) translateY(-8px) scale(1.04);box-shadow:8px 16px 28px #0007;outline:none}
+.pol-card,.pol-vuota{position:relative;display:block;flex:none;width:210px;box-sizing:border-box;padding:12px 12px 10px;transform:rotate(var(--rot,0deg))}
+.pol-card{background:#fffdf6;text-decoration:none;color:var(--ink);box-shadow:3px 7px 14px #0006;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
+.pol-card:hover,.pol-card:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.05);box-shadow:7px 14px 24px #0007;outline:none}
 .pol-card:focus-visible{outline:4px solid var(--ochre)}
-.pol-card .ph{display:block;aspect-ratio:1/1;overflow:hidden;background:#222;border:1px solid #0002}
-.pol-card .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
-.pol-card .cap{display:block;padding:14px 4px 4px;text-align:center}
-.pol-card .cap b{display:block;font:900 1.55rem/1.1 Fraunces,serif}
-.pol-card .cap small{display:block;margin-top:6px;font:600 .86rem/1.35 Figtree,sans-serif;color:var(--ink2)}
-.pol-card .go{display:inline-block;align-self:center;margin-top:8px;background:var(--terra);color:#fff;font:800 .9rem Figtree,sans-serif;padding:5px 16px;border-radius:999px;border:2px solid var(--ink)}
-.pol-card .tape{position:absolute;top:-16px;left:50%;width:96px;height:30px;margin-left:-48px;background:#f1e2a8cc;border:1px dashed #0003;transform:rotate(3deg);z-index:2}
-.pol-card .pin{position:absolute;top:-8px;right:22px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d8a,#c8553a 60%,#7a2a1a);box-shadow:2px 3px 3px #0006;z-index:3}
+.pol-card .ph,.pol-vuota .ph{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;box-sizing:border-box}
+.pol-card .ph{background:#222;border:1px solid #0002}
+.pol-card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pol-card .cap{display:block;padding:14px 2px 6px;text-align:center;font:700 1.55rem/1.1 'Caveat','Segoe Print','Bradley Hand',cursive;color:var(--ink)}
+.pol-card .tape{position:absolute;top:-14px;left:50%;width:84px;height:26px;margin-left:-42px;background:#f1e2a8cc;border:1px dashed #0003;transform:rotate(3deg);z-index:2}
+.pol-vuota{border:2px dashed #fff8;background:#ffffff14;box-shadow:inset 0 0 14px #0003}
+.pol-vuota .ph{border:2px dashed #fff6;background:#0000001a}
+.pol-vuota .cap{display:block;padding:14px 2px 6px;text-align:center;font:600 1rem/1.1 Figtree,sans-serif;color:#fff9;letter-spacing:.04em}
+.pol-vuota .pin{position:absolute;top:-8px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d8a,#c8553a 60%,#7a2a1a);box-shadow:2px 3px 3px #0006;z-index:3}
 .bacheca-nota{text-align:center;margin-top:18px;font-style:italic;color:var(--ink2)}
-@media(max-width:560px){.bacheca{padding:46px 14px 50px;gap:36px}.pol-card{width:min(290px,100%)}}
+@media(max-width:560px){.bacheca{padding:50px 14px 54px;gap:44px}.pol-card,.pol-vuota{width:200px}}
 @media(prefers-reduced-motion:reduce){.pol-card{transition:none}}
+@media(max-width:560px){.pol-vuota+.pol-vuota{display:none}}
