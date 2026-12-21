@@ -3,6 +3,7 @@
   'use strict';
   const D = G.DND, M = D.M, FG = G.FG, doc = G.document, X = (G.FORGIA_X = G.FORGIA_X || {});
   const BASE = (doc.currentScript && doc.currentScript.dataset.base) || '';
+  X.BASE = BASE;
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const fmt = (n) => (n >= 0 ? '+' : '\u2212') + Math.abs(n);
   const ACOL = { for: '#c8553a', des: '#5b8c3a', cos: '#d9901a', int: '#4f86c6', sag: '#2f8f89', car: '#7a4a8a' };
@@ -70,6 +71,19 @@
     return H;
   }
 
+
+  const ZAINO = ({ barbaro: 'Zaino da esploratore', bardo: 'Zaino da intrattenitore e uno strumento musicale', chierico: 'Zaino da sacerdote e simbolo sacro', druido: 'Zaino da esploratore e oggetto druidico', guerriero: 'Zaino da esploratore', ladro: 'Zaino da scassinatore e arnesi da scasso', mago: 'Zaino da studioso, libro degli incantesimi e sacca per componenti', monaco: 'Zaino da esploratore e dardi', paladino: 'Zaino da sacerdote e simbolo sacro', ranger: 'Zaino da esploratore e faretra con frecce', stregone: 'Zaino da esploratore e sacca per componenti', warlock: 'Zaino da studioso e sacca per componenti' });
+  function equipTesto(ch) {
+    const d = FG.derive(ch); const cl = d.classi[0].def; const I = D.SFONDI_INFO[ch.sfondo] || {};
+    const r = d.attacchi.map((a) => '\u2022 ' + a.nome); r.push('\u2022 ' + (ZAINO[cl.id] || 'Zaino da avventuriero'));
+    if (I.equip) r.push('\u2022 ' + I.equip);
+    return r.join('\n');
+  }
+  function schedaUff(ch, w) {
+    const c = Object.assign({}, ch, { modelloScheda: 'bimbi', equip: equipTesto(ch), dett: Object.assign({}, ch.dett || {}) });
+    w.innerHTML = X.foglioUff(c, { fmt, metri: (v) => String(v).replace('.', ',') + ' m' });
+  }
+
   function schedaPagine(ch, stage) {
     const H = blocchi(ch); const pagine = [];
     const nuova = (cls) => { const p = doc.createElement('section'); p.className = 'fs-pag ' + (cls || ''); p.innerHTML = '<div class="fs-in"></div><div class="fs-foot">Argini Ludici · Forgia il tuo eroe · D&amp;D 5ª ed. (Manuale del Giocatore)</div>'; stage.appendChild(p); pagine.push(p); return p.querySelector('.fs-in'); };
@@ -108,7 +122,7 @@
   }
   async function prepara(ch, opz, dove) {
     const root = dove || radice(); root.innerHTML = '';
-    if (opz.scheda) { const w = doc.createElement('div'); w.className = 'fs-wrap'; root.appendChild(w); schedaPagine(ch, w); }
+    if (opz.scheda) { const w = doc.createElement('div'); w.className = 'fs-wrap'; root.appendChild(w); schedaUff(ch, w); }
     if (opz.carte) { const w = doc.createElement('div'); w.className = 'fs-carte'; root.appendChild(w); await carteDoc(ch, w, !!opz.dorsi); }
     await pronte(root); return root;
   }
@@ -127,10 +141,10 @@
     try {
       if (!G.html2canvas) await carica(BASE + 'lib/html2canvas.min.js'); if (!(G.jspdf && G.jspdf.jsPDF)) await carica(BASE + 'lib/jspdf.umd.min.js');
       await prepara(ch, opz, stage); await attendi(80);
-      const pag = [...stage.querySelectorAll('.fs-pag,.cartapag')];
+      const pag = [...stage.querySelectorAll('.fs-pag,.uffpag,.pagina,.cartapag')];
       const P = new G.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
       for (let i = 0; i < pag.length; i++) {
-        const cv = await G.html2canvas(pag[i], { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+        const cv = await G.html2canvas(pag[i], { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false, onclone: (d) => { const st = d.createElement('style'); st.textContent = '.uf-t{overflow:visible!important;transform:translateY(-.5em)}.uf-b[style*="flex"]{overflow:visible!important}'; d.head.appendChild(st); } });
         if (i) P.addPage('a4', 'portrait'); P.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
       }
       P.save(((ch.nome || 'eroe').replace(/[^\w\-]+/g, '_')) + (opz.carte ? '-carte' : '-scheda') + '.pdf');
@@ -140,10 +154,10 @@
   /* anteprima nella pagina (riduce la scheda alla larghezza disponibile) */
   async function mostra(ch, el) {
     el.innerHTML = ''; const w = doc.createElement('div'); w.className = 'fs-wrap fs-anteprima'; el.appendChild(w);
-    schedaPagine(ch, w); await pronte(w);
+    schedaUff(ch, w); await pronte(w);
     const adatta = () => { const av = el.clientWidth; const k = Math.min(1, av / 794); w.style.setProperty('--k', k); w.style.height = (w.scrollHeight * 0) + 'px'; [...w.children].forEach((p) => { p.style.transform = 'scale(' + k + ')'; p.style.transformOrigin = 'top left'; p.style.marginBottom = (-(1123 * (1 - k))) + 'px'; }); w.style.height = ''; };
     adatta(); G.addEventListener('resize', adatta);
   }
 
-  G.FGP = { elenco, mostra, stampa, pdf };
+  G.FGP = { elenco, mostra, stampa, pdf, schedaUff };
 })(window);

@@ -206,3 +206,33 @@
 .carta.bimbi .c-txt b{font-weight:700;color:var(--cd,#222)}
 .fg-grid.razze .fg-opt,.fg-grid.classi .fg-opt{justify-content:flex-start}
 .fg-grid.razze .fg-opt img{width:100%;max-width:none;aspect-ratio:2/3;object-fit:cover;background:var(--paper2) linear-gradient(160deg,var(--paper2),var(--paper3))}
+
+.fg-magia{display:inline-block;font-style:normal;font-size:.72rem;font-weight:700;background:#efe1ff;color:#5b2d90;border:1.5px solid #5b2d90;border-radius:99px;padding:1px 8px;margin:4px 0 2px}
+.fg-opt .fg-magia{display:block;width:fit-content}
+.fg-nota-magia{background:#f3e9ff;border:2px dashed #5b2d90;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:.92rem}
+
+/* ====== Scheda ufficiale (sfondo WotC bimbi + testo sovrapposto) ====== */
+.uffpag{position:relative;width:594pt;height:783pt;overflow:hidden;background:#fff;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.uf-bg{position:absolute;left:0;top:0;width:594pt;height:783pt}
+.uf-leg{position:absolute;left:20pt;top:99pt;width:554pt;display:flex;justify-content:space-between;font:700 6.6pt Arial,sans-serif;color:#222}
+.uf-leg span{display:flex;align-items:center;gap:3pt}
+.uf-leg i{display:inline-block;width:9pt;height:9pt;border:.6pt solid #222;border-radius:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.uf-t,.uf-b{position:absolute;color:#14246b;font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Georgia",serif;white-space:nowrap;overflow:hidden;line-height:1.1}
+.uf-b{white-space:pre-wrap;overflow:hidden}
+.uf-b b{font-weight:900;background:none;text-decoration:none;-webkit-text-stroke:.45pt #14246b;color:#0b1550}
+.uf-dot{position:absolute;width:6.4pt;height:6.4pt;border-radius:50%;background:#14246b}
+.uf-ring{position:absolute;width:8pt;height:8pt;border-radius:50%;border:1.2pt solid #14246b;box-sizing:border-box}
+.uffpag.bimbi .uf-t,.uffpag.bimbi .uf-b{color:#000;font-weight:600}
+.uf-b .arm-d{font-weight:700;-webkit-text-stroke:0;color:inherit;background:none}
+.cerchio{display:inline-block;width:3.2mm;height:3.2mm;border:1.2px solid #000;border-radius:50%;margin-left:1mm;vertical-align:middle}
+.usi{display:block;margin:1mm 0 2mm}.usi .cerchio{margin:0 1.4mm 1mm 0;width:3.6mm;height:3.6mm}
+.fs-wrap .pagina{width:210mm;height:297mm;min-height:0;background:#fff;color:#000;padding:8mm;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;font-size:9pt;display:flex;flex-direction:column;gap:3mm;position:relative;overflow:hidden;flex:none;border:1px solid #c9b98c}
+.fs-wrap .pagina h2{font-size:13pt;border-bottom:2px solid #000;margin:0 0 2mm;padding-right:15mm;min-height:13mm;box-sizing:border-box}
+.fs-wrap .pagina h3{font-size:10pt;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #000;margin:2mm 0 1mm}
+.fs-wrap .pagina h4{font-size:9pt;margin:1.5mm 0 0}
+.fs-wrap .pagina h4 small{font-weight:400;color:#555}
+.fs-wrap .pagina p{margin:0 0 1mm}.fs-wrap .pagina .piccolo{font-size:7.5pt}
+.fs-wrap .logo-pag{position:absolute;top:8mm;right:9mm;width:13mm;height:13mm}
+.due-col{columns:2;column-gap:5mm}.due-col h4{break-after:avoid}.privilegio{break-inside:avoid;margin-bottom:1mm}
+@media print{#fg-stampa .uffpag{margin:0;box-shadow:none;break-after:page;page-break-after:always}#fg-stampa .uffpag:last-child,#fg-stampa .pagina:last-child{break-after:auto;page-break-after:auto}#fg-stampa .pagina{margin:0;border:0;break-after:page;page-break-after:always}}
+.fg-pdfstage .uffpag{margin:0;box-shadow:none}
